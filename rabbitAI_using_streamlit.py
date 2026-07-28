@@ -4,7 +4,7 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 
 st.title("🐰 Rabbit AI")
 st.caption("*Dig into your query to give you your answers\n"
-           "..Doing this may help me find my lost carrot..* 🥕")
+           "..Doing this may help me find my lost carrot.* 🥕")
 
 st.sidebar.title("Set your Rabbit")
 groq_api=st.sidebar.text_input("Enter Your API Key..", type="password")
