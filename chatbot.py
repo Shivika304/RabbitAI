@@ -28,6 +28,7 @@ def chat(llm,messages):
 
     return llm.invoke(history).content
 
+
 def stream_chat(llm, messages):
 
     system_prompt = """
@@ -64,13 +65,12 @@ Also:
 - Even for greetings, respond warmly and invite questions.
 """
 
-
     history = build_history(messages)
 
-    # ✅ Inject system prompt
-    final_messages = [{"role": "system", "content": system_prompt}] + history
+    final_messages = [SystemMessage(content=system_prompt)] + history
 
-    # ✅ Call LLM with updated messages
     for chunk in llm.stream(final_messages):
+
         if chunk.content:
+
             yield chunk.content
