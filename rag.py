@@ -121,7 +121,7 @@ def update_vector_db(files):
 
     return db
 from langchain_core.messages import HumanMessage
-from RabbitAI.RabbitAI.chatbot import load_model
+from chatbot import load_model
 
 def retrieve(query, k=4):
 
