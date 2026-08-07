@@ -10,13 +10,11 @@ def load_model(api_key, model_name, temperature):
     )
 
 def build_history(messages):
-    history=[SystemMessage(content=SYSTEM_PROMPT)]
+    history = []
 
     for msg in messages:
-
-        if msg["role"]=="user":
+        if msg["role"] == "user":
             history.append(HumanMessage(content=msg["content"]))
-
         else:
             history.append(AIMessage(content=msg["content"]))
 
