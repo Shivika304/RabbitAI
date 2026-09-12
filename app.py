@@ -21,7 +21,7 @@ if "current_chat" not in st.session_state:
         st.session_state.current_chat = new_chat()
 
 if "model" not in st.session_state:
-    st.session_state.model = "llama-3.3-70b-versatile"
+    st.session_state.model = "openai/gpt-oss-120b"
 
 if "temperature" not in st.session_state:
     st.session_state.temperature = 0.7
@@ -71,8 +71,8 @@ with st.sidebar:
     st.session_state.model = st.selectbox(
         "Model",
         [
-            "llama-3.3-70b-versatile",
-            "llama-3.1-8b-instant"
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b"
         ]
     )
 
